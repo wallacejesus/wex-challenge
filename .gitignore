@@ -1,0 +1,4 @@
+.env
+API/.env
+API/bin/
+API/coverage.out

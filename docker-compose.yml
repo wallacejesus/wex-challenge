@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: ./API
+      dockerfile: Dockerfile
+    container_name: wex-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      SQLITE_DB_PATH: ${SQLITE_DB_PATH}
+      TREASURY_RATES_URL: ${TREASURY_RATES_URL}
+      HTTP_READ_TIMEOUT_SECONDS: ${HTTP_READ_TIMEOUT_SECONDS:-10}
+      HTTP_WRITE_TIMEOUT_SECONDS: ${HTTP_WRITE_TIMEOUT_SECONDS:-15}
+      HTTP_SHUTDOWN_TIMEOUT_SECONDS: ${HTTP_SHUTDOWN_TIMEOUT_SECONDS:-10}
+      HTTP_CLIENT_TIMEOUT_SECONDS: ${HTTP_CLIENT_TIMEOUT_SECONDS:-10}
+    ports:
+      - "${APP_PORT:-8080}:${APP_PORT:-8080}"

@@ -1,0 +1,9 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^ls -l \"/Users/wallacejesus/Downloads/Wex Product Brief \\(1\\)\\.pdf\" && \\(command -v pdftotext \\|\\| true\\) && \\(command -v mutool \\|\\| true\\)$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "mdls": true
+    }
+}
